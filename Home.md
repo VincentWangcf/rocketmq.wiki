@@ -1,0 +1,9 @@
+Welcome to the rocketmq wiki!
+rocketmq的消费生产方式：
+Producer发送消息之前，会先向NameServer发出获取消息Topic的路由信息的请求，NameServer返回该Topic的路由表及Broker列表
+Producer根据代码中指定的Queue选择策略，从Queue列表中选出一个队列，用于后续存储消息
+Produer对消息做一些特殊处理，例如，消息本身超过4M，则会对其进行压缩
+Producer向选择出的Queue所在的Broker发出RPC请求，将消息发送到选择出的Queue
+Broker根据queueId，获取到该消息对应索引条目要在consumequeue目录中的写入偏移量，即QueueOffset将queueId、queueOffset等数据与消息一起封装为消息单元将消息单元写入到commitlog
+形成消息索引条目将消息索引条目分发到相应的consumequeue
+
